@@ -1,0 +1,201 @@
+body {
+  margin: 0;
+  background-color: #050712;
+  color: #e0e3ff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* sidebar */
+
+.sidebar {
+  width: 230px;
+  background: radial-gradient(circle at top left, #252b4a, #080816);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.25rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  color: #f8f9ff;
+}
+
+.sidebar-header i {
+  font-size: 1.4rem;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.6rem;
+  color: #ffffff;              /* changed from #c0c3ff */
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.sidebar-link.active {
+  background: linear-gradient(90deg, #4f46e5, #22d3ee);
+  color: #ffffff;
+}
+
+/* main */
+
+.main {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  background: radial-gradient(circle at top, #13152a, #050712);
+}
+
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.section-header {
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* cards and tables */
+
+.card {
+  background-color: rgba(12, 16, 36, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0.9rem;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+}
+
+.card-header {
+  border-bottom-color: rgba(255, 255, 255, 0.04);
+  background-color: transparent;
+  font-weight: 500;
+}
+
+/* kpi cards */
+
+.kpi-card {
+  background: radial-gradient(circle at top left, #312e81, #020617);
+}
+
+.kpi-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;             /* changed from #a5b4fc */
+  margin-bottom: 0.3rem;
+}
+
+.kpi-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.kpi-sub {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: #ffffff;             /* changed from #9ca3af */
+}
+
+/* table */
+
+.table {
+  font-size: 0.85rem;
+}
+
+.table thead th {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.table tbody tr:hover {
+  background-color: rgba(59, 130, 246, 0.18);
+  cursor: pointer;
+}
+
+/* risk badge */
+
+.badge-risk-low {
+  background-color: #16a34a;
+}
+
+.badge-risk-medium {
+  background-color: #f59e0b;
+}
+
+.badge-risk-high {
+  background-color: #f97316;
+}
+
+.badge-risk-critical {
+  background-color: #dc2626;
+}
+
+/* tag chips */
+
+.tag-chip {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  margin-right: 0.25rem;
+  margin-bottom: 0.15rem;
+  background-color: rgba(148, 163, 184, 0.25);
+  color: #ffffff;             /* changed from #e5e7eb */
+}
+
+/* host panel */
+
+.host-panel {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .main {
+    padding: 1rem;
+  }
+}
+/* Make all muted helper text white instead of grey */
+.text-muted,
+.section-header p,
+.card-header small {
+  color: #cecdcd !important;
+}
+/* Force all card headers to white */
+.card-header {
+  color: #ffffff !important;
+}

@@ -1,0 +1,330 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Encrypted Traffic Threat Dashboard</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    rel="stylesheet"
+  >
+
+  <!-- Chart JS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <i class="bi bi-shield-lock"></i>
+      <span>Encrypted Traffic</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#overview" class="sidebar-link active">Global overview</a>
+      <a href="#trends" class="sidebar-link">Charts and trends</a>
+      <a href="#alerts" class="sidebar-link">Alerts table</a>
+      <a href="#hostView" class="sidebar-link">Per host analytics</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- TOP SECTION GLOBAL OVERVIEW -->
+    <section id="overview" class="section">
+      <div class="section-header">
+        <h2>Global overview</h2>
+        <p class="text-muted mb-0">
+          Key indicators for current encrypted traffic risk posture
+        </p>
+      </div>
+
+      <div class="row g-3">
+
+        <div class="col-12 col-md-4 col-xl-2">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="kpi-label">Total connections monitored</div>
+              <div class="kpi-value" id="kpiConnections">0</div>
+              <div class="kpi-sub" id="kpiConnectionsTrend">demo mode</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4 col-xl-2">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="kpi-label">Total alerts</div>
+              <div class="kpi-value" id="kpiTotalAlerts">0</div>
+              <div class="kpi-sub" id="kpiTotalAlertsTrend">now</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4 col-xl-2">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div classkpi-label>High risk alerts</div>
+              <div class="kpi-value" id="kpiHighRisk">0</div>
+              <div class="kpi-sub">score at least 80</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4 col-xl-2">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="kpi-label">Suspicious IPs</div>
+              <div class="kpi-value" id="kpiSuspiciousIps">0</div>
+              <div class="kpi-sub">based on score or TI</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4 col-xl-2">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="kpi-label">New JA3 today</div>
+              <div class="kpi-value" id="kpiNewJa3">0</div>
+              <div class="kpi-sub">unique fingerprints</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4 col-xl-2">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="kpi-label">ML anomalies</div>
+              <div class="kpi-value" id="kpiAnomalies">0</div>
+              <div class="kpi-sub">from model outputs</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CHARTS AND TRENDS -->
+    <section id="trends" class="section">
+      <div class="section-header">
+        <h2>Charts and trends</h2>
+        <p class="text-muted mb-0">
+          Evolution of alerts over time, risk level and alert types
+        </p>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-xl-8">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span>Alerts over time</span>
+              <small class="text-muted">
+                grouped by minute and source
+              </small>
+            </div>
+            <div class="card-body">
+              <canvas id="chartAlertsOverTime"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-xl-4">
+          <div class="card h-100">
+            <div class="card-header">
+              Risk score distribution
+            </div>
+            <div class="card-body">
+              <canvas id="chartRiskDistribution"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12 col-xl-4">
+          <div class="card h-100">
+            <div class="card-header">
+              Top suspicious IPs
+            </div>
+            <div class="card-body">
+              <canvas id="chartTopIps"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-xl-4">
+          <div class="card h-100">
+            <div class="card-header">
+              Top suspicious JA3 fingerprints
+            </div>
+            <div class="card-body">
+              <canvas id="chartTopJa3"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-xl-4">
+          <div class="card h-100">
+            <div class="card-header">
+              Alert type distribution
+            </div>
+            <div class="card-body">
+              <canvas id="chartAlertTypes"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS TABLE -->
+    <section id="alerts" class="section">
+      <div class="section-header">
+        <h2>Alerts table</h2>
+        <p class="text-muted mb-0">
+          Drill down into individual flows and alerts
+        </p>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-body d-flex flex-wrap gap-2 align-items-center">
+          <div class="me-3">
+            <label for="searchInput" class="form-label mb-0 small">Search</label>
+            <input id="searchInput" class="form-control form-control-sm" placeholder="IP, JA3, domain">
+          </div>
+
+          <div class="me-3">
+            <label for="riskFilter" class="form-label mb-0 small">Risk</label>
+            <select id="riskFilter" class="form-select form-select-sm">
+              <option value="all">All</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+
+          <div class="form-check form-switch me-3">
+            <input class="form-check-input" type="checkbox" id="onlyAnomaly">
+            <label class="form-check-label small" for="onlyAnomaly">Only ML anomalies</label>
+          </div>
+
+          <button id="downloadCsv" class="btn btn-outline-light btn-sm ms-auto">
+            <i class="bi bi-download"></i>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body table-responsive">
+          <table class="table table-dark table-striped table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Source IP</th>
+                <th>Destination IP</th>
+                <th>JA3 fingerprint</th>
+                <th>SNI</th>
+                <th>Risk</th>
+                <th>Sources</th>
+                <th>Tags</th>
+              </tr>
+            </thead>
+            <tbody id="alertsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PER HOST ANALYTICS -->
+    <section id="hostView" class="section">
+      <div class="section-header">
+        <h2>Per host analytics</h2>
+        <p class="text-muted mb-0">
+          Focus view on a single internal client or server
+        </p>
+      </div>
+
+      <div id="hostEmpty" class="text-muted">
+        Click on a source IP in the table or bar chart to see host profile here.
+      </div>
+
+      <div id="hostPanel" class="host-panel d-none">
+        <div class="row g-3">
+
+          <div class="col-12 col-xl-4">
+            <div class="card h-100">
+              <div class="card-header">
+                Host overview
+              </div>
+              <div class="card-body">
+                <h4 id="hostIp"></h4>
+                <p class="text-muted small mb-2">Internal client or server under investigation</p>
+                <ul class="list-unstyled small mb-0">
+                  <li><span class="text-muted">Total alerts</span> <span class="float-end" id="hostTotalAlerts">0</span></li>
+                  <li><span class="text-muted">First seen</span> <span class="float-end" id="hostFirstSeen">n a</span></li>
+                  <li><span class="text-muted">Last seen</span> <span class="float-end" id="hostLastSeen">n a</span></li>
+                  <li><span class="text-muted">Distinct destinations</span> <span class="float-end" id="hostDestCount">0</span></li>
+                  <li><span class="text-muted">Distinct JA3</span> <span class="float-end" id="hostJa3Count">0</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-xl-8">
+            <div class="card h-100">
+              <div class="card-header">
+                Risk timeline for host
+              </div>
+              <div class="card-body">
+                <canvas id="chartHostTimeline"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-xl-6">
+            <div class="card h-100">
+              <div class="card-header">
+                Top destinations for host
+              </div>
+              <div class="card-body">
+                <canvas id="chartHostDestinations"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-xl-6">
+            <div class="card h-100">
+              <div class="card-header">
+                Top JA3 for host
+              </div>
+              <div class="card-body">
+                <canvas id="chartHostJa3"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="/static/dashboard.js"></script>
+</body>
+</html>
